@@ -45,7 +45,7 @@ const renderBooks = (books) => {
 
             <div class="meta" aria-label="Book stats">
               <div class="meta-item">
-                <span class="key">Words</span>
+                <span class="key">Approx. words</span>
                 <span class="value">${formatWords(book.words)}</span>
               </div>
               <div class="meta-item">
