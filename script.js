@@ -68,17 +68,12 @@ const renderBooks = (books) => {
     .join('');
 };
 
-fetch('data/books.json')
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error('Unable to load the book data file.');
-    }
-    return response.json();
-  })
-  .then((data) => {
-    renderBooks(data.books || []);
-  })
-  .catch((error) => {
-    console.error(error);
-    bookList.innerHTML = '<div class="empty-state">The book catalog is temporarily unavailable.</div>';
-  });
+try {
+  if (!window.bookCatalog || !Array.isArray(window.bookCatalog.books)) {
+    throw new Error('Unable to load the book data file.');
+  }
+  renderBooks(window.bookCatalog.books);
+} catch (error) {
+  console.error(error);
+  bookList.innerHTML = '<div class="empty-state">The book catalog is temporarily unavailable.</div>';
+}
