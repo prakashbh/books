@@ -6,7 +6,7 @@
     <title>Published Books</title>
     <meta
       name="description"
-      content="A catalog of published books with blurbs, publication dates, word counts, and downloadable PDFs."
+      content="A catalog of published books with blurbs, publication dates, word counts, downloadable PDFs, and online reading."
     />
     <link rel="stylesheet" href="styles.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1HQGDVSEH"></script>
@@ -40,8 +40,7 @@
         <p class="eyebrow">Author library</p>
         <h1>Published Books</h1>
         <p class="intro">
-          A curated catalogue of the books I have published, each with a short blurb,
-          key publication details, and a direct PDF download link.
+          Browse my published books, download a PDF, or read online.
         </p>
       </div>
     </header>
@@ -66,52 +65,76 @@
         </div>
       </section>
 
-      <section class="feature-section" aria-labelledby="read-web-heading">
-        <div class="section-title-row">
-          <p class="section-kicker">Section 01</p>
-          <h2 id="read-web-heading">Read books on Web</h2>
+      <section class="publication-timeline" aria-labelledby="timeline-heading" hidden>
+        <h2 id="timeline-heading">Books Through the Years</h2>
+        <p id="timeline-caption" class="timeline-caption"></p>
+        <ol id="timeline-years" class="timeline-years" role="list"></ol>
+      </section>
+
+      <section class="stats" aria-label="Book statistics">
+        <div class="stat-card">
+          <span class="label">Books</span>
+          <strong id="book-count">0</strong>
         </div>
-        <div class="coming-soon-block">
-          <span>Coming soon</span>
+        <div class="stat-card">
+          <span class="label">Approx. total words</span>
+          <strong id="total-words">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="label">Latest year</span>
+          <strong id="latest-year">—</strong>
         </div>
       </section>
 
-      <section class="feature-section feature-section-downloads" aria-labelledby="downloads-heading">
-        <div class="section-title-row">
-          <p class="section-kicker">Section 02</p>
-          <h2 id="downloads-heading">Ebooks to Download</h2>
-        </div>
+      <p class="catalog-note">PDF years follow each edition’s copyright notice. PDF page and approximate word counts include front matter. Things in Nothing uses the Word manuscript’s saved counts.</p>
+      <p id="catalog-status" role="status" hidden></p>
 
-        <section class="stats" aria-label="Book statistics">
-          <div class="stat-card">
-            <span class="label">Books</span>
-            <strong id="book-count">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="label">Approx. total words</span>
-            <strong id="total-words">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="label">Latest year</span>
-            <strong id="latest-year">—</strong>
-          </div>
-        </section>
-
-        <p class="catalog-note">Years follow the copyright notices in the supplied editions. Pages include all PDF pages; approximate word counts include front matter, headers, and footers.</p>
-
-        <section class="books-section">
-          <div id="book-list" class="book-grid" aria-live="polite"></div>
-        </section>
+      <section class="catalog-section" data-shelf="favorites" aria-labelledby="favorites-heading">
+        <header class="shelf-heading">
+          <h2 id="favorites-heading">The Good China</h2>
+          <p class="catalog-punchline">These are the books I bring out when someone asks what I write.</p>
+        </header>
+        <div id="favorites-books" class="book-grid"></div>
       </section>
 
-      <section class="feature-section feature-section-ashamed" aria-labelledby="ashamed-heading">
-        <div class="section-title-row">
-          <p class="section-kicker">Section 03</p>
-          <h2 id="ashamed-heading">Books I am ashamed of</h2>
-        </div>
-        <div class="coming-soon-block">
-          <span>Coming soon</span>
-        </div>
+      <section class="catalog-section" data-shelf="average" aria-labelledby="average-heading">
+        <header class="shelf-heading">
+          <h2 id="average-heading">The Second Helping</h2>
+          <p class="catalog-punchline">You’ve had the house specials. There’s still room on the plate.</p>
+        </header>
+        <div id="average-books" class="book-grid"></div>
+      </section>
+
+      <section class="catalog-section" data-shelf="poetry" aria-labelledby="poetry-heading">
+        <header class="shelf-heading">
+          <h2 id="poetry-heading">A Small Matter of Verse</h2>
+          <p class="catalog-punchline">The lines are short. The feelings didn’t get the memo.</p>
+        </header>
+        <div id="poetry-books" class="book-grid"></div>
+      </section>
+
+      <section class="catalog-section" data-shelf="technical" aria-labelledby="technical-heading">
+        <header class="shelf-heading">
+          <h2 id="technical-heading">The Drawer with the Old Cables</h2>
+          <p class="catalog-punchline">Some of this still works. I’m almost sure I have the right adapter.</p>
+        </header>
+        <div id="technical-books" class="book-grid"></div>
+      </section>
+
+      <section class="catalog-section" data-shelf="a-to-z" aria-labelledby="a-to-z-heading">
+        <header class="shelf-heading">
+          <h2 id="a-to-z-heading">The Alphabet, Repeatedly</h2>
+          <p class="catalog-punchline">I got to Z ten times. There was always a reason to start over.</p>
+        </header>
+        <div id="a-to-z-books" class="book-grid"></div>
+      </section>
+
+      <section class="catalog-section" data-shelf="early" aria-labelledby="early-heading">
+        <header class="shelf-heading">
+          <h2 id="early-heading">Please Mind the Dust</h2>
+          <p class="catalog-punchline">I was young. The publish button was right there.</p>
+        </header>
+        <div id="early-books" class="book-grid"></div>
       </section>
     </main>
 
